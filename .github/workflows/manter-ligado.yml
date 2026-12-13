@@ -1,0 +1,20 @@
+# O GitHub desliga rotinas agendadas de repositório público depois de 60 dias sem atividade. Uma vez por semana, esta
+# rotina religa o vigia (o que conta como atividade), para ele nunca parar sozinho.
+name: manter-ligado
+
+on:
+  schedule:
+    - cron: '17 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  religar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/vigia.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
