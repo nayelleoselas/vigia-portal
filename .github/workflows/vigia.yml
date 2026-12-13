@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 4
     steps:
       - name: Estado da rodada anterior
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: estado
           key: estado-${{ github.run_id }}
@@ -70,7 +70,7 @@ jobs:
 
       - name: Guardar o estado
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: estado
           key: estado-${{ github.run_id }}
